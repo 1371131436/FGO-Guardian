@@ -1,0 +1,94 @@
+{
+  "version": "2.0",
+  "runtime_dir": "runtime/v2",
+  "bbc_settings_dir": "C:/BBchannel/settings",
+  "account_dump_path": "fgo-cn-android-statistics.json",
+  "servant_info_path": "C:/BBchannel/servant_info_CH.json",
+  "master_info_path": "C:/BBchannel/master_info.json",
+  "redlines": {
+    "allow_saint_quartz_ap": false,
+    "allow_saint_quartz_continue": false,
+    "allow_command_spell_continue": true,
+    "allow_exp_feeding": false,
+    "sell_only_exp_unlocked": true,
+    "sell_rarities": [1, 2, 3, 4, 5],
+    "sell_all_on_full": true,
+    "apple_policy": "any_non_sq"
+  },
+  "bond_policy": {
+    "backline_prefer_max_bond": 10,
+    "dreamfire_whitelist": [
+      {
+        "svt_id": 800100,
+        "name": "玛修·基列莱特",
+        "alias": "玛修",
+        "allow_backline_bond": true
+      },
+      {
+        "svt_id": 2800100,
+        "name": "奥伯龙",
+        "alias": "奥伯龙",
+        "allow_backline_bond": false
+      },
+      {
+        "svt_id": 604200,
+        "name": "光之高扬斯卡娅",
+        "alias": "杀狐",
+        "allow_backline_bond": false
+      },
+      {
+        "svt_id": 504500,
+        "name": "阿尔托莉雅·Caster",
+        "alias": "C呆",
+        "allow_backline_bond": false
+      }
+    ],
+    "backline_exclude": []
+  },
+  "codex": {
+    "workspaces": [
+      {
+        "name": "default",
+        "codex_home": null
+      }
+    ],
+    "max_calls_per_incident": 12,
+    "call_timeout_sec": 150,
+    "cooldown_sec_on_quota": 1800
+  },
+  "timeouts": {
+    "poll_interval_sec": 15,
+    "support_search_max_sec": 480,
+    "battle_stall_max_sec": 300,
+    "trial_battle_max_sec": 240
+  },
+  "pillars": [
+    {
+      "name": "狂柱子",
+      "enabled_for_raid": true,
+      "presets": [
+        {
+          "enabled": true,
+          "name": "秩序善狂柱子(示例)",
+          "image": "runtime/v2/blueprints/party-example.png",
+          "script": "runtime/v2/profiles/raid-lg-berserker.json",
+          "notes": "不换人极地服，借120黑杯恩奇都1拖5，后排帕拉丁玛修(固定16C)吃羁绊加成"
+        }
+      ]
+    },
+    {
+      "name": "弓柱子",
+      "enabled_for_raid": true,
+      "presets": [
+        {
+          "enabled": true,
+          "name": "秩序善弓柱子强解(示例)",
+          "image": "runtime/v2/blueprints/party-example.png",
+          "script": "runtime/v2/profiles/raid-lg-archer.json",
+          "notes": "需要前排强化解除(如罗兰/玛尔达)，借不到黑杯小恩时切奥伯龙补buff"
+        }
+      ]
+    }
+  ],
+  "keep_farming_while_any_pillar_alive": true
+}

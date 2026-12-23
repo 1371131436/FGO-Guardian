@@ -1,0 +1,10 @@
+# Runtime logs, captures, lab copy, and local user configs
+runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.codex-tasks/
+
+# Local user configuration & personal account dump (use raid_v2.example.json as template)
+raid_v2.json
+fgo-cn-android-statistics.json
