@@ -3,7 +3,7 @@
 当需要切换到新户口、新柱子或规划下一批低绊长跑队列时使用：
 
 ```markdown
-请基于本机账号 Box 快照（`fgo-cn-android-statistics.json`）、实时羁绊覆写（`runtime/v2/bond_overlay.json`）、BBchannel 从者技能表（`servant_info_CH.json`）以及 Chaldea 本地从者特性数据（`userdata/game/servants.*.json`），为我规划下一组【<目标柱子> / <目标户口，如秩序善>】的 120 恩奇都 1 拖 5 编队：
+请基于本机账号 Box 抓包快照（`fgo-cn-android-statistics.json`，由第三方工具 [FGO 抓包统计](https://stats.fate-go.top/) 导出）、实时羁绊覆写（`runtime/v2/bond_overlay.json`）、BBchannel 从者技能表（`servant_info_CH.json`）以及 Chaldea 本地从者特性数据（`userdata/game/servants.*.json`），为我规划下一组【<目标柱子> / <目标户口，如秩序善>】的 120 恩奇都 1 拖 5 编队：
 
 ## 硬约束
 1. **Cost 精确验算**：

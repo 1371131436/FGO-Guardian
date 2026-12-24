@@ -9,9 +9,10 @@
 
 ## 重要说明与致谢（使用前必读）
 
-1. **底层刷本基于 BBchannel (BBC) 修改/扩展而来**
+1. **底层刷本基于 BBchannel (BBC) 修改/扩展而来，账号抓包数据来自第三方工具**
    - 本项目本身**不包含**战斗 OCR / 选卡引擎，底层连续刷本完全依托社区工具 **BBchannel (BBC)** 执行。
    - Guardian 通过 `setup_lab.py` 创建独立的隔离副本 `runtime/bbc-lab`，并在副本的 `tk/tk.tcl` 末尾加载 `guardian_tk.tcl` 建立本地控制桥，**绝不修改你的原版 BBchannel 目录与配置**。向 BBchannel 原作者致敬！
+   - 账号 Box 与羁绊快照（`fgo-cn-android-statistics.json`）通过第三方社区工具 **[FGO 抓包统计](https://stats.fate-go.top/)** 获取；该工具由其他作者独立开发，本项目仅作为下游读取其导出的 JSON 数据，向 **[FGO 抓包统计](https://stats.fate-go.top/)** 原作者以及提供静态从者特性库的 **Chaldea** 社区致谢！
 2. **必须依托 AI 智能体前端协同驱动**
    - 本项目不是传统的“双击即全自动”单机外挂，而是 **「确定性本地执行工具链 + 零额度本地哨兵 + 智能体前端决策大脑」** 的混合架构。
    - 自动户口配队、满羁绊选人换阵、切柱子决策与异常恢复，必须由 **Antigravity (AGY) / OpenAI Codex CLI** 等支持终端与视觉读图的智能体前端驱动（配套提示词已完整保留在 [`prompts/`](prompts/) 目录）。
@@ -45,7 +46,7 @@
 ## 核心能力
 
 ### 1. 基于「户口礼装 + 增伤/强解」的 AI 自动配队
-- 读取本地账号 Box 快照（如 Chaldea 导出）与 `servant_info_CH.json`、Chaldea 从者特性元数据（阵营 / 性别 / 灵衣 / 技能标签）。
+- 读取本地账号 Box 抓包快照（`fgo-cn-android-statistics.json`，通过第三方社区工具 **[FGO 抓包统计](https://stats.fate-go.top/)** 获取）与 `servant_info_CH.json`、Chaldea 从者特性元数据（阵营 / 性别 / 灵衣 / 技能标签）。
 - 结合总 Cost 预算（含终章帕拉丁玛修固定 `16 Cost`）、礼装 Cost（如 5 张 5★ 羁绊礼装 `60 Cost`）、剩余羁绊点与户口轮换队列（`秩序善 → 秩序女 → 混沌 → 恶 → 灵衣`），自动筛选最优低绊长跑队伍。
 - 面向 **120 恩奇都 1 拖 5** 场景内置两段式容错：
   - **常规态**：全员单户口低绊 + 前排轻量增伤/功能位，借黑杯 120 小恩（允许非 1T 多回合补刀过本，以保持刷本节奏为第一目标）。
@@ -144,7 +145,8 @@ FGO-Guardian/
 - Windows 10/11 + Python 3.12+
 - **MuMu 模拟器 12**：平板模式固定 **`1280 × 720`（标准 16:9）**，开启 ADB 调试
 - **BBchannel (BBC) 64 位**：请从原项目获取并确认能正常连接你的 MuMu 实例
-- （可选）Chaldea 客户端（用于导出个人 Box 快照 `fgo-cn-android-statistics.json` 与从者特性库）
+- （可选）通过第三方作者开发的 **[FGO 抓包统计](https://stats.fate-go.top/)** 获取个人账号 Box 快照 `fgo-cn-android-statistics.json`（声明：该工具为其他作者独立作品）
+- （可选）Chaldea 客户端（用于提供本地从者阵营 / 性别 / 灵衣等静态特性元数据）
 - 支持终端工具与识图的 AI 智能体前端（如 **Antigravity** 或 **Codex CLI**）
 
 ### 2. 安装依赖与初始化配置
