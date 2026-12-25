@@ -122,7 +122,7 @@ namespace eval ::guardian {
                     set cbs [lsort -integer -index 0 $cbs]
                     if {[llength $cbs] != 6} {error "checkbuttons [llength $cbs]"}
                     set cb [lindex [lindex $cbs [expr {$slot - 1}]] 1]
-                    if {$flag eq "1"} {$cb select} else {$cb deselect}
+                    if {$flag eq "1"} {$cb deselect; $cb invoke} else {$cb select; $cb invoke}
                     return $flag
                 }
                 if {![regexp {^v2:set_count:(0|[1-9][0-9]{0,3})$} $op -> number]} {error unsupported}

@@ -473,6 +473,16 @@ class FlowTests(unittest.TestCase):
         self.assertFalse(self.driver.enter_sell_screen())
         self.ipc.tap.assert_not_called()
 
+    def test_qp_cap_modal_detector(self):
+        modal = np.zeros((720, 1280, 3), dtype=np.uint8)
+        modal[120:520, 200:1080] = (140, 60, 40)
+        for x, u in ((235, 440), (530, 745), (830, 1040)):
+            modal[538:582, x:u] = (170, 170, 170)
+        for x in (480, 780):
+            modal[538:582, x : x + 25] = (130, 60, 40)
+        self.assertTrue(fs._has_qp_cap_modal(modal))
+        self.assertFalse(fs._has_qp_cap_modal(blank()))
+
     def test_navigation(self):
         if not self.driver.coords_path.is_file():
             self.skipTest("no local raid_coords.json")

@@ -189,6 +189,22 @@ def _has_completion_button(frame):
     return _white(frame[600:648, 540:740])
 
 
+def _has_qp_cap_modal(frame):
+    if not _valid(frame):
+        return False
+    b, _, r, _ = cv2.mean(frame[120:520, 200:1080])
+    if b < 80 or b <= r + 25:
+        return False
+    for x, u in ((235, 440), (530, 745), (830, 1040)):
+        if not _white(frame[538:582, x:u], 155):
+            return False
+    for x in (480, 780):
+        gb, gg, gr, _ = cv2.mean(frame[538:582, x : x + 25])
+        if gb <= gr + 20 or (gb + gg + gr) / 3 >= 145:
+            return False
+    return True
+
+
 def detect_full_servant_box_popup(frame):
     if not _valid(frame):
         return False
@@ -222,7 +238,7 @@ class FastExpSellDriver:
         dry_run=False,
         sleeper=time.sleep,
         clock=time.monotonic,
-        verify_timeout=6.0
+        verify_timeout=12.0
     ):
         self.config, self.ipc = config, ipc
         self.coords_path = (
@@ -295,8 +311,10 @@ class FastExpSellDriver:
             self.tap(870, 350)
         else:
             return False
-        frame = self._wait(self._sell)
-        return frame is not None and (not popup or is_servant_tab_active(frame))
+        frame = self._wait(
+            lambda f: self._sell(f) and (not popup or is_servant_tab_active(f))
+        )
+        return frame is not None
 
     def ensure_exp_unlocked_filter(self, rarities):
         if sorted(rarities) != [1, 2, 3, 4, 5]:
@@ -444,10 +462,20 @@ class FastExpSellDriver:
         self.ipc.tap(845, 625, delay_sec=1.8)
         self._guard()
         frame = self._wait(
-            lambda f: self._confirm(f) or self._inventory(f) or _has_completion_button(f)
+            lambda f: self._confirm(f)
+            or self._inventory(f)
+            or _has_completion_button(f)
+            or _has_qp_cap_modal(f)
         )
         if frame is None or self._confirm(frame):
             return False
+        if _has_qp_cap_modal(frame):
+            self.tap(940, 560, delay=1.8)
+            frame = self._wait(
+                lambda f: self._inventory(f) or _has_completion_button(f)
+            )
+            if frame is None:
+                return False
         if not self._inventory(frame):
             self.tap(640, 625, delay=1.2)
             frame = self._wait(self._inventory)
