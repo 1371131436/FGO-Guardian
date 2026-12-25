@@ -94,3 +94,11 @@ from .chaldea_bridge import (
     rank_comps_for_pillar,
 )
 from .bbc_compiler import compile_comp_to_bbc, write_compiled_comp, make_tier3_provider
+
+
+# Keep both operational CLIs importable via python -m without preloading them.
+def __getattr__(name):
+    if name in {"CodexSupervisor", "IncidentClassification", "SupervisorConfig", "SupervisorResult"}:
+        from . import codex_supervisor
+        return getattr(codex_supervisor, name)
+    raise AttributeError(name)
